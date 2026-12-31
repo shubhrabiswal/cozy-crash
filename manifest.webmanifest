@@ -1,0 +1,24 @@
+{
+ "name": "Cozy Crash",
+ "short_name": "Cozy Crash",
+ "description": "Explore cozy, colorful rooms packed with things to find and things to smash. Hunt for objects, wreck the furniture, or do both, and sort your finds before the tray fills up!",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffe27d",
+ "theme_color": "#ffe27d",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
