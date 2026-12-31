@@ -1,7 +1,7 @@
 # Cozy Crash
 
 Explore cozy, colorful rooms packed with things to find and things to smash.
-Hunt for objects, wreck the furniture, or do both, and sort your finds before the tray fills up!
+Hunt for objects, wreck the furniture, or do both, and sort your finds into the bins!
 
 Five rooms, for phones and computers. Plain HTML, CSS and JavaScript, with no build step and no outside services.
 

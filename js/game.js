@@ -55,20 +55,19 @@ function next(b){if(b.n<PER)return;
  if(b.c!=null)S.tray=S.tray.filter(i=>{const o=S.items[i];if(o.c!==b.c)return true;put(b,o);return false});
  hud();check()}
 function check(){if(S.over)return;
- if(S.items.every(o=>o.st==='done')&&S.bins.every(b=>b.c==null))finish('win');
- else if(S.tray.length>=7&&!S.bins.some(b=>b.n>=PER))finish('lose')}
+ if(S.items.every(o=>o.st==='done')&&S.bins.every(b=>b.c==null))finish('win')}
 let mem={};const done=()=>{try{mem=JSON.parse(localStorage.getItem('smash-best'))||mem}catch{}return mem};
 function finish(k){S.over=k;const s=Math.round(S.time),t=`${s/60|0}:${String(s%60).padStart(2,'0')}`;
- $('et').textContent=k==='win'?'Room cleared!':'Tray is full';
- $('ep').textContent=k==='win'?`You found all ${S.items.length} objects in ${t} and smashed all ${S.smashed} things. Best run: ${best} hits in a row.`:'Spare objects wait in the tray until their bin appears. Try collecting only what the bins ask for.';
- $('eb').textContent=k==='win'?'Play again':'Try again';$('en').hidden=k!=='win';
- if(k==='win'){const d=done();if(!d[ROOM.id]||s<d[ROOM.id]){d[ROOM.id]=s;try{localStorage.setItem('smash-best',JSON.stringify(d))}catch{}}}
+ $('et').textContent='Room cleared!';
+ $('ep').textContent=`You found all ${S.items.length} objects in ${t} and smashed all ${S.smashed} things. Best run: ${best} hits in a row.`;
+ const d=done();if(!d[ROOM.id]||s<d[ROOM.id]){d[ROOM.id]=s;try{localStorage.setItem('smash-best',JSON.stringify(d))}catch{}}
  const now=S;
- setTimeout(()=>{if(S!==now)return;$('end').hidden=false;$('eb').focus()},600);k==='win'?[523,659,784,1047,1319].forEach((f,i)=>tone(f,.4,.15,'triangle',i*.12)):tone(300,.6,.2,'sawtooth',0,90)}
+ setTimeout(()=>{if(S!==now)return;$('end').hidden=false;$('eb').focus()},600);[523,659,784,1047,1319].forEach((f,i)=>tone(f,.4,.15,'triangle',i*.12))}
+const trayFull=()=>S.tray.length>=7;
 function grab(i){const o=S.items[i],b=active(o.c);
- if(!b&&S.tray.length>=7)return;
+ if(!b&&trayFull()){o.hop=1;tone(200,.16,.2,'triangle',0,130);say('The tray is full. Collect what the bins need.');return} // it stays in the room
  if(b){flyTo(o,$('bins').children[S.bins.indexOf(b)]);put(b,o);learn(1);tone(600+b.n*70,.12,.18,'sine',0,900+b.n*70)}
- else{flyTo(o,$('tray').children[S.tray.length]);S.tray.push(i);o.st='tray';tone(330,.12,.15,'sine',0,240);if(S.tray.length===5)say('Careful, the tray is nearly full.')}
+ else{flyTo(o,$('tray').children[S.tray.length]);S.tray.push(i);o.st='tray';tone(330,.12,.15,'sine',0,240);if(S.tray.length===5)say('The tray is nearly full.')}
  if(ringT===o)ringT=null;hud();check()}
 const BITS={glass:['#fffaf0','#8ad4f6'],metal:['#ece8e2','#4fa6f2'],water:['#70ccf4','#e2eef2'],plastic:['#d9d4e3','#566086'],paper:['#ffc873','#f5c87a'],wood:['#e8a354','#a8622f'],stone:['#e3e6ef','#c5b8b0'],cloth:['#fffaf0','#ffd12e']};
 const WORD={glass:'CRASH!',metal:'CLANG!',water:'SPLASH!',plastic:'CRUNCH!',paper:'RIP!',wood:'CRACK!',stone:'SMASH!',cloth:'WHUMP!'};
@@ -114,11 +113,13 @@ function tap(x,y){if(S.over)return;audio();S.on=true;
  if(S.tut===0){const t=thingAt(x,y);if(t&&t===target()){hold={x,y,t:.3};return hit(t,x,y)}} // the guide's first smash always lands, even with an object in front
  // a real object beats paper, and the nearest object beats its neighbours
  const near=(list,r,ok=()=>true)=>{let b=-1,bd=r;list.forEach((o,i)=>{if(!ok(o))return;const[a,c]=xy(o),d=Math.hypot(a-x,c-y);if(d<bd)bd=d,b=i});return[b,bd]};
- const[i,d]=near(S.items,Math.max(52,24/sc),o=>o.st==='floor'&&!(o.a<.6)),[j,e]=near(S.junk,42);
+ // with a full tray, spare objects can't be moved, so they never block a needed object or furniture
+ const reach=Math.max(52,24/sc),ready=o=>o.st==='floor'&&!(o.a<.6),full=trayFull(),[i,d]=near(S.items,reach,o=>ready(o)&&(!full||active(o.c))),[j,e]=near(S.junk,42);
  if(j>=0&&(i<0||e<d*.7)){toss(S.junk[j]);S.junk.splice(j,1);return}
  if(i>=0)return grab(i);
  const t=thingAt(x,y);
  if(t){hold={x,y,t:.3};return hit(t,x,y)}
+ if(full){const[k]=near(S.items,reach,ready);if(k>=0)return grab(k)}
  // nothing breakable here: the wall and floor still take a dent
  hammer={x,y,t:0,s:x>W/2?-1:1};tone(140,.16,.6,'sine',0,50);hiss(500,1,.12,.5);if(!calm)shake=Math.max(shake,6);puff(x,y,3,120,22);if(ROOM.floor==='grass')return burst('leaf',x,y,y,3);
  g=rc;g.lineJoin=g.lineCap='round';for(let i=0;i<6;i++){let a=i*T/6+R(.6),px=x,py=y,p=[[x,y]];for(let k=0;k<3;k++){a+=R(.6,-.6);px+=Math.cos(a)*R(20,8);py+=Math.sin(a)*R(20,8);p.push([px,py])}line(p,3,'#6b483a99')}

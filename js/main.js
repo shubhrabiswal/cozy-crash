@@ -24,7 +24,8 @@ function pictures(i=0){if(i>=ROOMS.length)return;requestAnimationFrame(()=>{cons
   [ROOM,THINGS,TH,W,H,wide,sc,dpr,bg,rub,rc]=keep;pictures(i+1)})}
 $('mute').onclick=()=>{muted=!muted;$('mute').setAttribute('aria-pressed',!muted);$('mute').className=muted?'off':'';audio()};
 const ro=new ResizeObserver(size);ro.observe($('stage'));
-const boot=d=>{if(d&&d.v===VER)games=d.games||{};requestAnimationFrame(frame);show(location.hash.slice(1));pictures()};
+const boot=d=>{if(d&&d.v===VER)games=d.games||{};for(const k in games)if(games[k]?.over==='lose')games[k].over=''; // a full tray used to end the game
+ requestAnimationFrame(frame);show(location.hash.slice(1));pictures()};
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 /* ---------- saving: unfinished rooms survive closing the page ---------- */
 function save(){try{localStorage.setItem('smash-games',JSON.stringify({v:VER,games:S?{...games,[S.room]:S}:games}))}catch{}}
