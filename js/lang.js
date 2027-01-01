@@ -15,8 +15,8 @@ const OR={
  '{0} hits':'{0} ପ୍ରହାର','CRASH!':'ଝଣାତ୍!','CLANG!':'ଟଂ!','SPLASH!':'ଛପାକ୍!','CRUNCH!':'କଡ଼ମଡ଼!','RIP!':'ଚିରିଗଲା!','CRACK!':'କଡ଼ାକ୍!','SMASH!':'ଧଡ଼ାମ୍!','WHUMP!':'ଧପ୍!',
  // chapters and objects
  'Office':'କାର୍ଯ୍ୟାଳୟ','Study room':'ପଢ଼ା ଘର','Bedroom':'ଶୋଇବା ଘର','Kitchen':'ରୋଷେଇ ଘର','Garden':'ବଗିଚା',
- 'Mugs':'ମଗ୍','Ducks':'ବତକ','Donuts':'ଡୋନଟ୍','Keys':'ଚାବି','Staplers':'ଷ୍ଟାପଲର୍','Cacti':'କ୍ୟାକ୍ଟସ୍','Books':'ବହି','Apples':'ସେଓ','Teddies':'ଟେଡି','Cameras':'କ୍ୟାମେରା','Candies':'କ୍ୟାଣ୍ଡି','Headsets':'ହେଡଫୋନ୍','Pencils':'ପେନ୍ସିଲ୍','Magnifiers':'ଆତସ କାଚ','Ink pots':'କାଳି ଦୁଆତ','Letters':'ଚିଠି',
- 'Perfumes':'ଅତର','Bows':'ରିବନ୍','Dresses':'ଫ୍ରକ୍','Hats':'ଟୋପି','Pillows':'ତକିଆ','Yarn':'ଉଲ୍','Teapots':'ଚା କେଟଲି','Cupcakes':'କପକେକ୍','Pans':'ପ୍ୟାନ୍','Carrots':'ଗାଜର','Cheeses':'ଚିଜ୍','Tulips':'ଟ୍ୟୁଲିପ୍','Snails':'ଗେଣ୍ଡା','Mushrooms':'ଛତୁ','Butterflies':'ପ୍ରଜାପତି',
+ 'Mugs':'ମଗ୍','Ducks':'ବତକ','Donuts':'ଡୋନଟ୍','Keys':'ଚାବି','Staplers':'ଷ୍ଟାପଲର୍','Cacti':'କ୍ୟାକ୍ଟସ୍','Books':'ବହି','Apples':'ସେଓ','Teddies':'ଟେଡି','Cameras':'କ୍ୟାମେରା','Candies':'କ୍ୟାଣ୍ଡି','Headsets':'ହେଡଫୋନ୍','Pencils':'ସିସା','Magnifiers':'ଆତସ କାଚ','Ink pots':'କାଳି ଦୁଆତ','Letters':'ଚିଠି',
+ 'Perfumes':'ଅତର','Bows':'ଫିତା','Dresses':'ଡ୍ରେସ୍','Hats':'ଟୋପି','Pillows':'ତକିଆ','Yarn':'ଉଲ୍','Teapots':'ଚା କେଟଲି','Cupcakes':'କପକେକ୍','Pans':'ପ୍ୟାନ୍','Carrots':'ଗାଜର','Cheeses':'ଚିଜ୍','Tulips':'ଟ୍ୟୁଲିପ୍','Snails':'ଗେଣ୍ଡା','Mushrooms':'ଛତୁ','Butterflies':'ପ୍ରଜାପତି',
  // chapter screen and About screen
  'Explore cozy, colorful rooms packed with things to find and things to smash. Hunt for objects, wreck the furniture, or do both, and sort your finds into the bins!':'ରଙ୍ଗିନ ଘରଗୁଡ଼ିକରେ ଜିନିଷ ଖୋଜନ୍ତୁ, ଆସବାବପତ୍ର ଭାଙ୍ଗନ୍ତୁ, କିମ୍ବା ଦୁଇଟିଯାକ କରନ୍ତୁ। ପାଇଥିବା ଜିନିଷକୁ ଠିକ୍ ଡବାରେ ସଜାଡ଼ି ରଖନ୍ତୁ!',
  'About the game':'ଖେଳ ବିଷୟରେ','About the author':'ନିର୍ମାତାଙ୍କ ବିଷୟରେ',
