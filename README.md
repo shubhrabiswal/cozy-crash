@@ -26,7 +26,7 @@ Upload everything in this folder to any static web host. There is nothing to bui
 | `js/game.js` | The rules: hitting, sorting, tray, rage, hints |
 | `js/sound.js` | Sounds, made in code |
 | `js/picture.js` | Draws the room and the effects |
-| `js/main.js` | Chapter screen, taps and saved progress |
+| `js/main.js` | Chapter and About screens, taps and saved progress |
 | `css/style.css` | Colors and layout |
 | `sw.js` | Offline play. If you add a file, list it here |
 

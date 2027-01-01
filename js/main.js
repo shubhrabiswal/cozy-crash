@@ -7,14 +7,14 @@ $('c').addEventListener('pointermove',e=>{if(!hold)return;const r=$('c').getBoun
 $('c').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!S)return;const r=$('c').getBoundingClientRect();$('c').style.cursor=thingAt((e.clientX-r.left)/sc,(e.clientY-r.top)/sc)?HAM:'pointer'});
 $('hint').onclick=()=>{audio();hint()};$('again').onclick=$('eb').onclick=()=>{audio();fresh()};
 const clock=s=>`${s/60|0}:${String(s%60).padStart(2,'0')}`,go=n=>{try{if(location.hash.slice(1)!==n)location.hash=n}catch{}show(n)};
-$('back').onclick=$('em').onclick=()=>go('chapters');$('en').onclick=()=>{audio();const n=ROOMS[(ROOMS.indexOf(ROOM)+1)%ROOMS.length];delete games[n.id];go(n.id)};
+$('more').onclick=()=>go('about');$('back').onclick=$('home').onclick=$('em').onclick=()=>go('chapters');$('en').onclick=()=>{audio();const n=ROOMS[(ROOMS.indexOf(ROOM)+1)%ROOMS.length];delete games[n.id];go(n.id)};
 $('list').innerHTML=ROOMS.map(m=>`<button class="card" id="go-${m.id}" data-room="${m.id}"><canvas width="560" height="340"></canvas><b>${m.name}</b><span></span></button>`).join('');
 $('list').onclick=e=>{const b=e.target.closest('.card');if(b){audio();go(b.dataset.room)}};
 const alive=s=>s&&s.on&&!s.over;
 function cards(){const d=done();for(const m of ROOMS)$('go-'+m.id).lastChild.textContent=alive(games[m.id])?'Carry on':d[m.id]?`Cleared in ${clock(d[m.id])}`:'Play'}
 function resume(d){fresh();S=d;for(const t of THINGS)if(t.on&&S.hp[t.id]>0&&S.hp[t.on]<=0)t.off=0;S.bins.forEach(b=>b.n>=PER&&later(b));hud();if(S.tut<2)guide();if(S.over)finish(S.over)}
 function show(n){const m=ROOMS.find(r=>r.id===n);if(S)games[S.room]=S;hold=null;
- if(!m){menu=true;document.body.className='menu';cards();return}
+ if(!m){menu=true;document.body.className=n==='about'?'menu about':'menu';cards();return}
  if(!menu&&ROOM===m&&S)return;menu=false;document.body.className='';load(m);$('name').textContent=m.name;size();const g0=games[n];S=null;alive(g0)?resume(g0):fresh()}
 // each card shows the real room, drawn small, one per frame so the page stays quick
 function pictures(i=0){if(i>=ROOMS.length)return;requestAnimationFrame(()=>{const keep=[ROOM,THINGS,TH,W,H,wide,sc,dpr,bg,rub,rc],c=$('go-'+ROOMS[i].id).firstChild,x=c.getContext('2d');
@@ -22,6 +22,9 @@ function pictures(i=0){if(i>=ROOMS.length)return;requestAnimationFrame(()=>{cons
   for(const t of [...THINGS].sort((a,b)=>pos(a)[1]-pos(b)[1])){const[a,b]=pos(t);x.save();x.translate(a-t.w/2,b-t.h);g=x;t.draw();x.restore()}
   const cats=ROOM.items.split(' ');cats.forEach((n,k)=>{const it=ITEMS.find(q=>q.name===n.replace('_',' '));x.save();x.translate(W*(.12+k*.07),H*(k%2?.93:.84));x.rotate((k%5-2)*.15);g=x;it.draw(it.cols[k%5]);x.restore()});
   [ROOM,THINGS,TH,W,H,wide,sc,dpr,bg,rub,rc]=keep;pictures(i+1)})}
+// the little drawings on the About screen
+document.querySelectorAll('#info canvas').forEach(c=>{const n=c.dataset.art,t=LIB[n],i=ITEMS.find(k=>k.name===n),a=t?sprite(t.w,t.h,t.draw):sprite(104,104,()=>i.draw(i.cols[0]),52,52),s=168/Math.max(a.width,a.height);
+ c.width=c.height=168;c.getContext('2d').drawImage(a,(168-a.width*s)/2,(168-a.height*s)/2,a.width*s,a.height*s)});
 $('mute').onclick=()=>{muted=!muted;$('mute').setAttribute('aria-pressed',!muted);$('mute').className=muted?'off':'';audio()};
 const ro=new ResizeObserver(size);ro.observe($('stage'));
 const boot=d=>{if(d&&d.v===VER)games=d.games||{};for(const k in games)if(games[k]?.over==='lose')games[k].over=''; // a full tray used to end the game
