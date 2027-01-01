@@ -14,7 +14,7 @@ const OR={
  'Rampage! Every swing destroys.':'ମହାକ୍ରୋଧ! ପ୍ରତି ପ୍ରହାରରେ ସବୁ ଚୂରମାର।','One of the {0} is right here.':'ଏଠାରେ ଅଛି: {0}','Something you need is inside this. Smash it!':'ଦରକାରୀ ଜିନିଷ ଏହା ଭିତରେ ଅଛି। ଭାଙ୍ଗନ୍ତୁ!',
  '{0} hits':'{0} ପ୍ରହାର','CRASH!':'ଝଣାତ୍!','CLANG!':'ଟଂ!','SPLASH!':'ଛପାକ୍!','CRUNCH!':'କଡ଼ମଡ଼!','RIP!':'ଚିରିଗଲା!','CRACK!':'କଡ଼ାକ୍!','SMASH!':'ଧଡ଼ାମ୍!','WHUMP!':'ଧପ୍!',
  // chapters and objects
- 'Office':'ଅଫିସ','Study room':'ପଢ଼ା ଘର','Bedroom':'ଶୋଇବା ଘର','Kitchen':'ରୋଷେଇ ଘର','Garden':'ବଗିଚା',
+ 'Office':'କାର୍ଯ୍ୟାଳୟ','Study room':'ପଢ଼ା ଘର','Bedroom':'ଶୋଇବା ଘର','Kitchen':'ରୋଷେଇ ଘର','Garden':'ବଗିଚା',
  'Mugs':'ମଗ୍','Ducks':'ବତକ','Donuts':'ଡୋନଟ୍','Keys':'ଚାବି','Staplers':'ଷ୍ଟାପଲର୍','Cacti':'କ୍ୟାକ୍ଟସ୍','Books':'ବହି','Apples':'ସେଓ','Teddies':'ଟେଡି','Cameras':'କ୍ୟାମେରା','Candies':'କ୍ୟାଣ୍ଡି','Headsets':'ହେଡଫୋନ୍','Pencils':'ପେନ୍ସିଲ୍','Magnifiers':'ଆତସ କାଚ','Ink pots':'କାଳି ଦୁଆତ','Letters':'ଚିଠି',
  'Perfumes':'ଅତର','Bows':'ରିବନ୍','Dresses':'ଫ୍ରକ୍','Hats':'ଟୋପି','Pillows':'ତକିଆ','Yarn':'ଉଲ୍','Teapots':'ଚା କେଟଲି','Cupcakes':'କପକେକ୍','Pans':'ପ୍ୟାନ୍','Carrots':'ଗାଜର','Cheeses':'ଚିଜ୍','Tulips':'ଟ୍ୟୁଲିପ୍','Snails':'ଗେଣ୍ଡା','Mushrooms':'ଛତୁ','Butterflies':'ପ୍ରଜାପତି',
  // chapter screen and About screen
