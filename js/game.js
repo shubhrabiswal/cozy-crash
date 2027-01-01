@@ -25,21 +25,21 @@ function fresh(){
  for(let k=0;k<12;k++)S.junk.push({u:R(.95,.05),f:R(),rot:R(T)});
  parts=[];fly=[];ringT=null;arts={};halos={};dust=[];fxs=[];combo=best=0;hold=null;rc?.clearRect(0,0,W,H);$('end').hidden=true;hud();
  let seen=0;try{seen=localStorage.getItem('smash-tut')}catch{}S.first=!seen;S.tut=seen?2:0;
- if(seen)say('Hold down to keep smashing!',3000);else guide()}
+ if(seen)say(tr('Hold down to keep smashing!'),3000);else guide()}
 // guided start: 0 = smash something, 1 = collect something the bins need, 2 = finished
-const guide=()=>say(S.tut?'Now tap the object your bins need.':'Tap here to smash it!',1e8);
+const guide=()=>say(tr(S.tut?'Now tap the object your bins need.':'Tap here to smash it!'),1e8);
 function target(){if(S.tut>1||S.over)return null;
  if(S.tut===1){const o=S.items.find(o=>o.st==='floor'&&!(o.a<1)&&active(o.c));if(o)return o}
  return(S.hp.vase>0&&TH.vase)||THINGS.find(t=>S.hp[t.id]>0&&t.hp===1&&!t.on&&!t.wall)||THINGS.find(t=>S.hp[t.id]>0)}
-function learn(step){if(S.tut!==step)return;S.tut++;if(S.tut===1)guide();else{say('Yellow outline means you can smash it. Hold down to keep hitting!',5000);try{localStorage.setItem('smash-tut',1)}catch{}}}
+function learn(step){if(S.tut!==step)return;S.tut++;if(S.tut===1)guide();else{say(tr('Yellow outline means you can smash it. Hold down to keep hitting!'),5000);try{localStorage.setItem('smash-tut',1)}catch{}}}
 let sayT;const say=(s,ms=2200)=>{const e=$('say');e.textContent=s;e.style.opacity=1;clearTimeout(sayT);sayT=setTimeout(()=>e.style.opacity=0,ms)};
 
 /* ---------- score display ---------- */
 function hud(){
- $('bins').innerHTML=S.bins.map(b=>b.c==null?'<div class="bin empty"></div>':`<div class="bin${b.n>=PER?' full':''}"><img alt="" src="${URL_[b.c][0]}"><b>${CATS[b.c].name}</b><span>${b.n}/${PER}</span></div>`).join('');
- $('tray').innerHTML=[...Array(7)].map((_,i)=>{const o=S.items[S.tray[i]];return`<i>${o?`<img alt="${CATS[o.c].name}" src="${URL_[o.c][o.v]}">`:''}</i>`}).join('');
+ $('bins').innerHTML=S.bins.map(b=>b.c==null?'<div class="bin empty"></div>':`<div class="bin${b.n>=PER?' full':''}"><img alt="" src="${URL_[b.c][0]}"><b>${tr(CATS[b.c].name)}</b><span>${b.n}/${PER}</span></div>`).join('');
+ $('tray').innerHTML=[...Array(7)].map((_,i)=>{const o=S.items[S.tray[i]];return`<i>${o?`<img alt="${tr(CATS[o.c].name)}" src="${URL_[o.c][o.v]}">`:''}</i>`}).join('');
  $('tray').className=S.tray.length>4?'warn':'';
- $('hint').textContent=`Hint (${S.hints})`;$('hint').disabled=!S.hints}
+ $('hint').textContent=`${tr('Hint')} (${S.hints})`;$('hint').disabled=!S.hints}
 
 /* ---------- playing ---------- */
 const active=c=>S.bins.find(b=>b.c===c&&b.n<PER);
@@ -58,16 +58,16 @@ function check(){if(S.over)return;
  if(S.items.every(o=>o.st==='done')&&S.bins.every(b=>b.c==null))finish('win')}
 let mem={};const done=()=>{try{mem=JSON.parse(localStorage.getItem('smash-best'))||mem}catch{}return mem};
 function finish(k){S.over=k;const s=Math.round(S.time),t=`${s/60|0}:${String(s%60).padStart(2,'0')}`;
- $('et').textContent='Room cleared!';
- $('ep').textContent=`You found all ${S.items.length} objects in ${t} and smashed all ${S.smashed} things. Best run: ${best} hits in a row.`;
+ $('et').textContent=tr('Room cleared!');
+ $('ep').textContent=tr('You found all {0} objects in {1} and smashed all {2} things. Best run: {3} hits in a row.',S.items.length,t,S.smashed,best);
  const d=done();if(!d[ROOM.id]||s<d[ROOM.id]){d[ROOM.id]=s;try{localStorage.setItem('smash-best',JSON.stringify(d))}catch{}}
  const now=S;
  setTimeout(()=>{if(S!==now)return;$('end').hidden=false;$('eb').focus()},600);[523,659,784,1047,1319].forEach((f,i)=>tone(f,.4,.15,'triangle',i*.12))}
 const trayFull=()=>S.tray.length>=7;
 function grab(i){const o=S.items[i],b=active(o.c);
- if(!b&&trayFull()){o.hop=1;tone(200,.16,.2,'triangle',0,130);say('The tray is full. Collect what the bins need.');return} // it stays in the room
+ if(!b&&trayFull()){o.hop=1;tone(200,.16,.2,'triangle',0,130);say(tr('The tray is full. Collect what the bins need.'));return} // it stays in the room
  if(b){flyTo(o,$('bins').children[S.bins.indexOf(b)]);put(b,o);learn(1);tone(600+b.n*70,.12,.18,'sine',0,900+b.n*70)}
- else{flyTo(o,$('tray').children[S.tray.length]);S.tray.push(i);o.st='tray';tone(330,.12,.15,'sine',0,240);if(S.tray.length===5)say('The tray is nearly full.')}
+ else{flyTo(o,$('tray').children[S.tray.length]);S.tray.push(i);o.st='tray';tone(330,.12,.15,'sine',0,240);if(S.tray.length===5)say(tr('The tray is nearly full.'))}
  if(ringT===o)ringT=null;hud();check()}
 const BITS={glass:['#fffaf0','#8ad4f6'],metal:['#ece8e2','#4fa6f2'],water:['#70ccf4','#e2eef2'],plastic:['#d9d4e3','#566086'],paper:['#ffc873','#f5c87a'],wood:['#e8a354','#a8622f'],stone:['#e3e6ef','#c5b8b0'],cloth:['#fffaf0','#ffd12e']};
 const WORD={glass:'CRASH!',metal:'CLANG!',water:'SPLASH!',plastic:'CRUNCH!',paper:'RIP!',wood:'CRACK!',stone:'SMASH!',cloth:'WHUMP!'};
@@ -84,7 +84,7 @@ function hit(t,x,y,how=''){ // how: '' = a swing, 'fall' = dropped from furnitur
  const[bx,by]=pos(t),art=artOf(t),mad=S.ramp>0,swing=!how,ground=Math.max(by,floor()[0]*H);
  S.hp[t.id]-=how==='fall'||(mad&&swing)?99:1;t.jolt=1;t.flash=calm?0:1;t.lean=(t.lean||0)+R(.07,.03)*(x>bx?-1:1);const dead=S.hp[t.id]<=0;
  if(swing){hammer={x,y,t:0,s:x>W/2?-1:1};combo=comboT>0?combo+1:1;comboT=1.3;best=Math.max(best,combo)}
- if(!mad){S.rage=Math.min(100,S.rage+(dead?9:5));if(S.rage>=100){S.ramp=7;say('Rampage! Every swing destroys.');tone(110,.7,.4,'sawtooth',0,440)}}
+ if(!mad){S.rage=Math.min(100,S.rage+(dead?9:5));if(S.rage>=100){S.ramp=7;say(tr('Rampage! Every swing destroys.'));tone(110,.7,.4,'sawtooth',0,440)}}
  crash(t.mat,dead);if(t.id==='piano')[131,139,196,277,415,622].slice(0,dead?6:3).forEach(f=>tone(f*R(1.02,.98),dead?1.6:.7,.2,'triangle',R(.05)));if(t.id==='gclock')tone(196,dead?1.8:.8,.25,'sine');
  if(!calm){shake=Math.max(shake,dead?30:11);freeze=dead?.1:.045;slow=dead?.28:0;zoom={x,y,z:dead?.09:.03}}
  const cols=BITS[t.mat];fxs.push({k:'star',x,y,t:0,r:dead?150:80,a:R(T)});
@@ -100,7 +100,7 @@ function hit(t,x,y,how=''){ // how: '' = a swing, 'fall' = dropped from furnitur
   if(!solid(mx,my)&&!p.some(k=>solid((k[0]+mx)/2,(k[1]+my)/2)))continue; // skip empty pieces
   parts.push({art,p,mx,my,x:X,y:Y,vx:(X-x)/d*f+R(200,-200),vy:(Y-y)/d*f-R(700,200),rot:0,vr:R(13,-13),life:R(1.9,1.1),g:ground+R(80,-20),b:.4,keep:Math.random()<.4})}}
  puff(bx,by-t.h/2,9,300,54);puff(bx,ground,7,360,40);fxs.push({k:'ring',x:bx,y:by-t.h/2,t:0,r:Math.max(t.w,t.h)*1.25});
- fxs.push({k:'word',s:WORD[t.mat],x:clamp(x,150,W-150),y:Math.max(150,by-t.h*.7),t:0,a:R(.2,-.2)});
+ fxs.push({k:'word',s:tr(WORD[t.mat]),x:clamp(x,150,W-150),y:Math.max(150,by-t.h*.7),t:0,a:R(.2,-.2)});
  if(t.mat==='water'||t.bits==='drop2'){rc.fillStyle=t.mat==='water'?'#bcdceacc':'#9a6b50bb';for(let i=0;i<5;i++){rc.beginPath();rc.ellipse(bx+R(90,-90),ground+R(30),R(100,40),R(24,12),0,0,T);rc.fill()}}
  S.items.filter(o=>o.home===t.id&&o.st==='in').forEach(o=>{Object.assign(o,spot(bx/W));o.st='floor';o.from=[(x/W),(by-t.h/2)/H];o.a=0});
  // the blast shakes everything nearby
@@ -126,4 +126,4 @@ function tap(x,y){if(S.over)return;audio();S.on=true;
  if(S.first&&S.tut>1&&THINGS.some(t=>S.hp[t.id]>0))say('Look for the yellow outlines to smash.')}
 function hint(){if(!S.hints||S.over)return;
  const want=S.items.filter(o=>o.st!=='done'&&o.st!=='tray'&&active(o.c)),o=want.find(o=>o.st==='floor')||want[0];if(!o)return;
- S.hints--;ringT=o;say(o.st==='floor'?`One of the ${CATS[o.c].name.toLowerCase()} is right here.`:'Something you need is inside this. Smash it!');hud()}
+ S.hints--;ringT=o;say(o.st==='floor'?tr('One of the {0} is right here.',tr(CATS[o.c].name).toLowerCase()):tr('Something you need is inside this. Smash it!'));hud()}

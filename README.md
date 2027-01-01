@@ -3,7 +3,7 @@
 Explore cozy, colorful rooms packed with things to find and things to smash.
 Hunt for objects, wreck the furniture, or do both, and sort your finds into the bins!
 
-Five rooms, for phones and computers. Plain HTML, CSS and JavaScript, with no build step and no outside services.
+Five rooms, for phones and computers, in English and Odia. Plain HTML, CSS and JavaScript, with no build step and no outside services.
 
 ## Play it on your computer
 
@@ -21,6 +21,7 @@ Upload everything in this folder to any static web host. There is nothing to bui
 
 | File | What it holds |
 |---|---|
+| `js/lang.js` | English and Odia. Every Odia translation is in this file |
 | `js/art.js` | Drawings of every object and piece of furniture |
 | `js/rooms.js` | The chapters: what stands where, and what is hidden |
 | `js/game.js` | The rules: hitting, sorting, tray, rage, hints |
@@ -32,4 +33,4 @@ Upload everything in this folder to any static web host. There is nothing to bui
 
 Progress and best times are saved in each player's own browser.
 
-Fonts: Lilita One and Nunito, under the SIL Open Font License (see `fonts/`).
+Fonts: Lilita One, Nunito and Baloo Bhaina 2 (Odia), under the SIL Open Font License (see `fonts/`).
