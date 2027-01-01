@@ -27,6 +27,9 @@ h1{font-size:clamp(36px,8vw,52px)}#menu p{margin:8px 0 16px;max-width:760px}
 #info section{width:100%;max-width:640px;background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:18px 20px}
 #info h2{font-size:25px}#info p{margin:8px 0 0}#info ul{list-style:none;margin:14px 0;padding:0;display:grid;gap:12px}
 #info li{display:flex;gap:14px;align-items:center}#info li b{display:block;font:400 19px/1.15 "Lilita One",Nunito,sans-serif}
+@media(min-width:900px){#info>div,#info section{max-width:880px}#info section{padding:14px 20px}#info ul{margin:10px 0;gap:6px}}
+#info p b{font-weight:900}.links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}#info .links{margin-top:14px}
+.links a{display:grid;place-items:center;min-height:44px;padding:0 16px;color:var(--ink);background:var(--teal);border:2px solid var(--ink);border-radius:14px;font-weight:800;text-decoration:none}.links a:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
 #info li canvas{position:static;flex:none;width:56px;height:56px;cursor:auto;touch-action:auto}
 button{font:800 16px/1 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:14px;min-height:44px;padding:0 11px;cursor:pointer;touch-action:manipulation}
 button:active{transform:translateY(2px)}button:disabled{opacity:.5;cursor:default}
