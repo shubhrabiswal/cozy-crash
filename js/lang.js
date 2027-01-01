@@ -25,7 +25,7 @@ const OR={
  'Find':'ଖୋଜନ୍ତୁ','Tap the objects lying around the room. Each one flies to the bin that needs it.':'ଘରେ ପଡ଼ିଥିବା ଜିନିଷକୁ ଟାପ୍ କରନ୍ତୁ। ଯେଉଁ ଡବାକୁ ଦରକାର, ଜିନିଷଟି ସେଠାକୁ ଉଡ଼ିଯିବ।',
  'Save spares':'ଅତିରିକ୍ତ ଜିନିଷ ରଖନ୍ତୁ','Objects without a bin wait in the tray until their bin turns up.':'ଯେଉଁ ଜିନିଷର ଡବା ନାହିଁ, ତାହା ନିଜ ଡବା ଆସିବା ପର୍ଯ୍ୟନ୍ତ ଟ୍ରେରେ ରହିବ।',
  'Every hit fills the rage bar. Fill it up, and for a few seconds each swing destroys whatever it hits.':'ପ୍ରତି ପ୍ରହାରରେ ରାଗ ବାର୍ ବଢ଼େ। ତାହା ଭର୍ତ୍ତି ହେଲେ, କିଛି ସେକେଣ୍ଡ ପାଇଁ ଗୋଟିଏ ପ୍ରହାରରେ ଯେକୌଣସି ଆସବାବ ଭାଙ୍ଗିଯିବ।',
- "Hi, I'm <b>Shubhra Biswal</b>, a senior full-stack developer and the maker of Cozy Crash.":'ନମସ୍କାର, ମୁଁ <b>Shubhra Biswal</b>, ଜଣେ ସିନିୟର ଫୁଲ୍-ଷ୍ଟାକ୍ ଡେଭେଲପର୍ ଏବଂ Cozy Crash ର ନିର୍ମାତା।',
+ "Hi, I'm <b>Shubhra Biswal</b>, a senior full-stack developer and the maker of Cozy Crash.":'ନମସ୍କାର, ମୁଁ <b>ଶୁଭ୍ରା ବିଶ୍ୱାଳ</b>, ଜଣେ ସିନିୟର ଫୁଲ୍-ଷ୍ଟାକ୍ ଡେଭେଲପର୍ ଏବଂ Cozy Crash ର ନିର୍ମାତା।',
  "I made Cozy Crash as a hobby. It's my little game about smashing rooms and finding hidden things. I hope you enjoy it!":'ମୁଁ ସଉକରେ Cozy Crash ତିଆରି କରିଛି। ଏହା ଘରର ଜିନିଷ ଭାଙ୍ଗିବା ଏବଂ ଲୁଚିଥିବା ଜିନିଷ ଖୋଜିବାର ମୋର ଛୋଟ ଖେଳଟିଏ। ଆଶା କରୁଛି, ଆପଣଙ୍କୁ ଭଲ ଲାଗିବ!',
  'Say hi:':'ଯୋଗାଯୋଗ କରନ୍ତୁ:'};
 let lang='en';try{if(localStorage.getItem('smash-lang')==='or')lang='or'}catch{}
